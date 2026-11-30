@@ -3,10 +3,13 @@ import { momentById, moments } from './moments.js'
 // Everything the app draws over the camera/video. Used full size on the
 // display and scaled down as the live preview on the console.
 // `onClear` is called when the Clear button in the top right is pressed.
-export default function Overlay({ state, onClear }) {
+// `onSave(momentId, kind)` saves the open why/more card to the recap.
+export default function Overlay({ state, onClear, onSave }) {
   if (!state) return null
   const moment = momentById(state.momentId)
   const { stage, position } = state
+  const saved = state.saved ?? []
+  const isSaved = moment && saved.some((c) => c.momentId === moment.id && c.kind === stage)
 
   return (
     <div className="overlay">
@@ -49,13 +52,43 @@ export default function Overlay({ state, onClear }) {
           <div className="card">
             <div className="card-heard">Heard: “{stage === 'why' ? 'why?' : 'more'}”</div>
             <p>{stage === 'why' ? moment.why : moment.more}</p>
-            {stage === 'why' && <div className="card-hint">Say “more” or carry on cooking</div>}
+            <div className="card-footer">
+              {stage === 'why' ? <div className="card-hint">Say “more” or carry on cooking</div> : <span />}
+              {onSave && (
+                <button
+                  className={`card-save ${isSaved ? 'saved' : ''}`}
+                  disabled={isSaved}
+                  onClick={(e) => {
+                    e.stopPropagation() // on the console preview, don't also move the label
+                    onSave(moment.id, stage)
+                  }}
+                >
+                  {isSaved ? 'Saved ✓' : 'Save for later'}
+                </button>
+              )}
+            </div>
           </div>
         </>
       )}
 
       {stage === 'recap' && (
         <div className="recap">
+          {saved.length > 0 && (
+            <section className="recap-saved">
+              <h2>Recap</h2>
+              <ul>
+                {saved.map(({ momentId, kind }) => {
+                  const m = momentById(momentId)
+                  return (
+                    <li key={`${momentId}-${kind}`}>
+                      <strong>{m.label}</strong>
+                      <span>{kind === 'why' ? m.why : m.more}</span>
+                    </li>
+                  )
+                })}
+              </ul>
+            </section>
+          )}
           <h2>What happened in your pan</h2>
           {state.seen.length === 0 && <p>Nothing yet.</p>}
           <ol>

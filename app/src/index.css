@@ -107,6 +107,13 @@ body { background: #000; }
 .card p { font-size: 2cqw; line-height: 1.4; margin: 0.6cqw 0; }
 .card-heard { font-size: 1.4cqw; color: #8a5a00; font-weight: 600; }
 .card-hint { font-size: 1.3cqw; color: #777; }
+.card-footer { display: flex; justify-content: space-between; align-items: center; gap: 1cqw; margin-top: 0.8cqw; }
+.card-save {
+  pointer-events: auto; cursor: pointer; font: inherit; font-size: 1.4cqw; font-weight: 650;
+  background: var(--accent); color: #1b1b1b; border: none; border-radius: 999px;
+  padding: 0.7cqw 1.6cqw; white-space: nowrap;
+}
+.card-save.saved { background: #e4e4e4; color: #2e7d4f; cursor: default; }
 
 .recap {
   position: absolute; inset: 6cqh 8cqw; overflow: auto;
@@ -117,6 +124,8 @@ body { background: #000; }
 .recap p, .recap li span { font-size: 1.7cqw; }
 .recap li { margin-bottom: 1.4cqw; font-size: 2cqw; }
 .recap li span { display: block; color: #444; margin-top: 0.3cqw; }
+.recap-saved { margin-bottom: 2.5cqw; padding-bottom: 2cqw; border-bottom: 0.15cqw solid #ddd; }
+.recap-saved ul { padding-left: 2.4cqw; }
 .recap-count { font-size: 1.5cqw; color: #666; }
 
 @keyframes pop-in { from { opacity: 0; scale: 0.9; } to { opacity: 1; scale: 1; } }

@@ -156,7 +156,11 @@ export default function Display() {
         </div>
       )}
 
-      <Overlay state={state} onClear={() => send({ type: 'clear', by: 'participant' })} />
+      <Overlay
+        state={state}
+        onClear={() => send({ type: 'clear', by: 'participant' })}
+        onSave={(momentId, kind) => send({ type: 'save', momentId, kind, by: 'participant' })}
+      />
 
       {state?.intro && (
         <Instructions onStart={() => send({ type: 'intro', show: false, by: 'participant' })} />

@@ -15,6 +15,7 @@ const initialState = () => ({
   momentId: null, // which moment the label/card is about
   position: { x: 50, y: 55 }, // label anchor, % of the display
   seen: [], // moment ids shown this session, for the recap
+  saved: [], // cards the participant saved for later: { momentId, kind: 'why' | 'more' }
   video: { source: 'camera', clip: 'onions.mp4', playing: false, seekTo: null, nonce: 0 },
 })
 
@@ -34,6 +35,13 @@ function apply(cmd) {
           ? [...state.seen, momentId]
           : state.seen
       return { ...state, stage: cmd.stage, momentId, seen }
+    }
+    case 'save': {
+      const { momentId, kind } = cmd
+      if (!momentId || !['why', 'more'].includes(kind)) return state
+      // Saving also dismisses the card.
+      const already = state.saved.some((c) => c.momentId === momentId && c.kind === kind)
+      return { ...state, stage: 'idle', saved: already ? state.saved : [...state.saved, { momentId, kind }] }
     }
     case 'clear':
       return { ...state, stage: 'idle' }
