@@ -11,8 +11,11 @@ export default function Overlay({ state, onClear }) {
   return (
     <div className="overlay">
       <div className="status-bar">
-        <span className="pill">
-          <span className="dot" /> Watching · on this phone
+        <span className="pill rec" role="status" aria-label="Recording">
+          <span className="rec-dot" />
+          <span className="rec-text">REC</span>
+          <span className="rec-sep" />
+          Watching · on this phone
         </span>
         <span className="status-right">
           {moment && (stage === 'glance' || stage === 'heads-up') && (
