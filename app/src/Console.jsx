@@ -199,7 +199,7 @@ export default function Console() {
               {display?.camera === 'on' ? 'Connecting to camera…' : 'Camera not on yet'}
             </div>
           )}
-          <Overlay state={state} />
+          <Overlay state={state} onClear={clear} />
           {state.intro && <Instructions />}
         </div>
         <div className="row">

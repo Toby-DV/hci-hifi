@@ -54,6 +54,11 @@ body { background: #000; }
   padding: 0.6cqw 1.4cqw; font-size: 1.5cqw; display: inline-flex; align-items: center; gap: 0.6cqw;
 }
 .dot { width: 0.9cqw; height: 0.9cqw; border-radius: 50%; background: var(--ok); }
+.status-right { display: inline-flex; gap: 1cqw; align-items: center; }
+.clear-btn {
+  border: 0.2cqw solid rgba(255, 255, 255, 0.7); font: inherit; font-size: 1.5cqw;
+  font-weight: 600; cursor: pointer; pointer-events: auto;
+}
 .pill.hint { background: rgba(255, 255, 255, 0.85); color: #222; }
 
 .label {

@@ -2,7 +2,8 @@ import { momentById, moments } from './moments.js'
 
 // Everything the app draws over the camera/video. Used full size on the
 // display and scaled down as the live preview on the console.
-export default function Overlay({ state }) {
+// `onClear` is called when the Clear button in the top right is pressed.
+export default function Overlay({ state, onClear }) {
   if (!state) return null
   const moment = momentById(state.momentId)
   const { stage, position } = state
@@ -13,9 +14,22 @@ export default function Overlay({ state }) {
         <span className="pill">
           <span className="dot" /> Watching · on this phone
         </span>
-        {moment && (stage === 'glance' || stage === 'heads-up') && (
-          <span className="pill hint">Say “why?”</span>
-        )}
+        <span className="status-right">
+          {moment && (stage === 'glance' || stage === 'heads-up') && (
+            <span className="pill hint">Say “why?”</span>
+          )}
+          {onClear && stage !== 'idle' && (
+            <button
+              className="pill clear-btn"
+              onClick={(e) => {
+                e.stopPropagation() // on the console preview, don't also move the label
+                onClear()
+              }}
+            >
+              Clear
+            </button>
+          )}
+        </span>
       </div>
 
       {moment && stage === 'glance' && (
