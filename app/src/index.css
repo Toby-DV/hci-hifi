@@ -117,6 +117,8 @@ body { background: #000; }
 
 .recap {
   position: absolute; inset: 6cqh 8cqw; overflow: auto;
+  /* The overlay ignores pointer events; the recap needs them to scroll. */
+  pointer-events: auto; overscroll-behavior: contain; touch-action: pan-y;
   background: rgba(255, 255, 255, 0.96); color: #1b1b1b;
   border-radius: 1.6cqw; padding: 3cqw; animation: slide-up 0.3s ease-out;
 }
@@ -124,7 +126,7 @@ body { background: #000; }
 .recap p, .recap li span { font-size: 1.7cqw; }
 .recap li { margin-bottom: 1.4cqw; font-size: 2cqw; }
 .recap li span { display: block; color: #444; margin-top: 0.3cqw; }
-.recap-saved { margin-bottom: 2.5cqw; padding-bottom: 2cqw; border-bottom: 0.15cqw solid #ddd; }
+.recap-saved { margin-top: 2.5cqw; padding-top: 2cqw; border-top: 0.15cqw solid #ddd; }
 .recap-saved ul { padding-left: 2.4cqw; }
 .recap-count { font-size: 1.5cqw; color: #666; }
 

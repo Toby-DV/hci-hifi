@@ -72,23 +72,8 @@ export default function Overlay({ state, onClear, onSave }) {
       )}
 
       {stage === 'recap' && (
-        <div className="recap">
-          {saved.length > 0 && (
-            <section className="recap-saved">
-              <h2>Recap</h2>
-              <ul>
-                {saved.map(({ momentId, kind }) => {
-                  const m = momentById(momentId)
-                  return (
-                    <li key={`${momentId}-${kind}`}>
-                      <strong>{m.label}</strong>
-                      <span>{kind === 'why' ? m.why : m.more}</span>
-                    </li>
-                  )
-                })}
-              </ul>
-            </section>
-          )}
+        // stopPropagation: on the console preview, scrolling/clicking here shouldn't move the label
+        <div className="recap" onClick={(e) => e.stopPropagation()}>
           <h2>What happened in your pan</h2>
           {state.seen.length === 0 && <p>Nothing yet.</p>}
           <ol>
@@ -105,6 +90,22 @@ export default function Overlay({ state, onClear, onSave }) {
           <div className="recap-count">
             Seen {state.seen.length} of {moments.length}
           </div>
+          {saved.length > 0 && (
+            <section className="recap-saved">
+              <h2>Saved for later</h2>
+              <ul>
+                {saved.map(({ momentId, kind }) => {
+                  const m = momentById(momentId)
+                  return (
+                    <li key={`${momentId}-${kind}`}>
+                      <strong>{m.label}</strong>
+                      <span>{kind === 'why' ? m.why : m.more}</span>
+                    </li>
+                  )
+                })}
+              </ul>
+            </section>
+          )}
         </div>
       )}
     </div>
