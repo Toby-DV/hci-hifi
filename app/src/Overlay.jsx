@@ -4,22 +4,33 @@ import { momentById, moments } from './moments.js'
 // display and scaled down as the live preview on the console.
 // `onClear` is called when the Clear button in the top right is pressed.
 // `onSave(momentId, kind)` saves the open why/more card to the recap.
-export default function Overlay({ state, onClear, onSave }) {
+// `onToggleCamera` is called when the camera on/off pill is pressed.
+export default function Overlay({ state, onClear, onSave, onToggleCamera }) {
   if (!state) return null
   const moment = momentById(state.momentId)
   const { stage, position } = state
   const saved = state.saved ?? []
+  const cameraOff = Boolean(state.cameraOff)
   const isSaved = moment && saved.some((c) => c.momentId === moment.id && c.kind === stage)
 
   return (
     <div className="overlay">
       <div className="status-bar">
-        <span className="pill rec" role="status" aria-label="Recording">
+        <button
+          type="button"
+          className={`pill cam-btn ${cameraOff ? 'off' : ''}`}
+          aria-pressed={!cameraOff}
+          aria-label={cameraOff ? 'Camera off. Turn camera on' : 'Camera on. Turn camera off'}
+          onClick={(e) => {
+            e.stopPropagation() // on the console preview, don't also move the label
+            onToggleCamera?.()
+          }}
+        >
           <span className="rec-dot" />
-          <span className="rec-text">REC</span>
+          <span className="rec-text">{cameraOff ? 'Camera off' : 'Camera on'}</span>
           <span className="rec-sep" />
-          Watching · on this phone
-        </span>
+          <span className="cam-action">{cameraOff ? 'Turn on' : 'Turn off'}</span>
+        </button>
         <span className="status-right">
           {moment && (stage === 'glance' || stage === 'heads-up') && (
             <span className="pill hint">Say “why?”</span>
@@ -40,6 +51,12 @@ export default function Overlay({ state, onClear, onSave }) {
 
       {moment && stage === 'glance' && (
         <Label position={position} title={moment.label} sub={moment.sub} />
+      )}
+
+      {moment && stage === 'heads-up' && (
+        // A soft one-off ripple in the middle of the screen to flag that a new
+        // kind of card has arrived. Keyed so it replays for each heads-up.
+        <div key={`ripple-${moment.id}`} className="heads-up-ripple" aria-hidden="true" />
       )}
 
       {moment && stage === 'heads-up' && (

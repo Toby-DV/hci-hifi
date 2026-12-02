@@ -19,7 +19,8 @@ export default function Display() {
   const cameraRef = useRef(null)
 
   const video = state?.video
-  const useCamera = video?.source === 'camera'
+  const cameraOff = Boolean(state?.cameraOff) // turned off by the participant
+  const useCamera = video?.source === 'camera' && !cameraOff
 
   // Follow the wizard's clip commands.
   useEffect(() => {
@@ -149,6 +150,9 @@ export default function Display() {
           Clip not found: public/clips/{video.clip}
         </div>
       )}
+      {video?.source === 'camera' && cameraOff && (
+        <div className="camera-off-note">Camera is off. Tap “Turn on” at the top to switch it back on.</div>
+      )}
       {useCamera && cameraError && (
         <div className="video-missing">
           <span>Camera unavailable: {cameraError}</span>
@@ -160,6 +164,7 @@ export default function Display() {
         state={state}
         onClear={() => send({ type: 'clear', by: 'participant' })}
         onSave={(momentId, kind) => send({ type: 'save', momentId, kind, by: 'participant' })}
+        onToggleCamera={() => send({ type: 'camera', off: !cameraOff, by: 'participant' })}
       />
 
       {state?.intro && (

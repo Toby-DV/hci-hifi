@@ -13,9 +13,10 @@ const initialState = () => ({
   intro: true, // instructions are covering the participant's screen
   stage: 'idle', // idle | glance | why | more | heads-up | recap
   momentId: null, // which moment the label/card is about
-  position: { x: 50, y: 55 }, // label anchor, % of the display
+  position: { x: 20, y: 55 }, // label anchor, % of the display (starts off to the left)
   seen: [], // moment ids shown this session, for the recap
   saved: [], // cards the participant saved for later: { momentId, kind: 'why' | 'more' }
+  cameraOff: false, // the participant turned the live camera off from the status bar
   video: { source: 'camera', clip: 'onions.mp4', playing: false, seekTo: null, nonce: 0 },
 })
 
@@ -45,6 +46,8 @@ function apply(cmd) {
     }
     case 'clear':
       return { ...state, stage: 'idle' }
+    case 'camera':
+      return { ...state, cameraOff: Boolean(cmd.off) }
     case 'intro':
       return { ...state, intro: Boolean(cmd.show) }
     case 'position':

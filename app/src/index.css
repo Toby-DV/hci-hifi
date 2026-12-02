@@ -55,7 +55,17 @@ body { background: #000; }
   padding: 0.6cqw 1.4cqw; font-size: 1.5cqw; display: inline-flex; align-items: center; gap: 0.6cqw;
 }
 .dot { width: 0.9cqw; height: 0.9cqw; border-radius: 50%; background: var(--ok); }
-/* Recording indicator: always on while the app is running. */
+/* Camera on/off pill: a button the participant can press to toggle the camera. */
+.cam-btn { border: 0; font: inherit; font-size: 1.5cqw; cursor: pointer; pointer-events: auto; }
+.cam-action {
+  font-weight: 600; text-decoration: underline; text-underline-offset: 0.3cqw;
+}
+.cam-btn.off .rec-dot { background: #9a9ca5; animation: none; }
+.cam-btn.off .rec-text { color: #d0d2d8; }
+.camera-off-note {
+  position: absolute; inset: 0; display: grid; place-items: center;
+  color: #9a9ca5; font-size: 2.4vw; text-align: center;
+}
 .rec-dot {
   width: 1.1cqw; height: 1.1cqw; border-radius: 50%; background: var(--rec);
   box-shadow: 0 0 0 0 var(--rec); animation: rec-pulse 1.6s ease-in-out infinite;
@@ -207,3 +217,22 @@ kbd {
 .preview video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .preview .feed-note { position: absolute; left: 0; right: 0; bottom: 12px; text-align: center; color: #9a9ca5; font-size: 0.85rem; }
 .console button:disabled { opacity: 0.4; cursor: not-allowed; }
+
+/* Subtle ripple in the centre when a heads-up card appears. Plays once. */
+.heads-up-ripple {
+  position: absolute; left: 50%; top: 50%;
+  width: 24cqw; aspect-ratio: 1; border-radius: 50%;
+  border: 0.3cqw solid var(--heads-up);
+  background: radial-gradient(circle, rgba(255, 209, 102, 0.18), transparent 70%);
+  translate: -50% -50%;
+  opacity: 0;
+  animation: heads-up-ripple 1.6s ease-out forwards;
+}
+@keyframes heads-up-ripple {
+  0% { opacity: 0; scale: 0.3; }
+  20% { opacity: 0.45; }
+  100% { opacity: 0; scale: 1.6; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .heads-up-ripple { animation: none; }
+}

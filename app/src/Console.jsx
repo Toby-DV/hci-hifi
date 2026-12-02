@@ -196,13 +196,18 @@ export default function Console() {
           {feed && <video ref={feedRef} muted playsInline autoPlay />}
           {!feed && state.video.source === 'camera' && (
             <div className="feed-note">
-              {display?.camera === 'on' ? 'Connecting to camera…' : 'Camera not on yet'}
+              {state.cameraOff
+                ? 'Participant turned the camera off'
+                : display?.camera === 'on'
+                  ? 'Connecting to camera…'
+                  : 'Camera not on yet'}
             </div>
           )}
           <Overlay
             state={state}
             onClear={clear}
             onSave={(momentId, kind) => send({ type: 'save', momentId, kind, by: 'wizard' })}
+            onToggleCamera={() => send({ type: 'camera', off: !state.cameraOff, by: 'wizard' })}
           />
           {state.intro && <Instructions />}
         </div>
